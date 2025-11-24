@@ -8,7 +8,7 @@ import os
 import json
 
 # Создаем экземпляр бота
-bot = telebot.TeleBot('6358518550:AAEFzUakwlfbFY-3yy_Km6JxboGa_ETn8dE')
+bot = telebot.TeleBot('YOUR_TOKEN_HERE')
 
 def load_users():
     try:
@@ -245,5 +245,6 @@ def handle_admin_reply(message):
         keyboard.add(close_but)
         userid = message.reply_to_message.text[:message.reply_to_message.text.find(')')].split('(')[1]
         bot.send_message(userid, f"👨‍💻 Сообщение с тех. Поддержки:\n\n{message.text}", reply_markup=keyboard)
+
 
 bot.polling()
